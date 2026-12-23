@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gen AI with Prompts</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f6fc;
+      color: #1f2937;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #4338ca, #7c3aed);
+      color: white;
+      text-align: center;
+      padding: 48px 20px;
+    }
+    header h1 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 10px; }
+    header p { font-size: 1.1rem; opacity: .95; }
+    .container { max-width: 1050px; margin: 30px auto; padding: 0 18px 40px; }
+    .intro {
+      background: white; border-radius: 14px; padding: 22px;
+      margin-bottom: 22px; box-shadow: 0 4px 14px #17255412;
+    }
+    .intro h2 { color: #4338ca; margin-bottom: 8px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: white; border-radius: 14px; padding: 22px;
+      box-shadow: 0 4px 14px #17255412; border-top: 5px solid #7c3aed;
+    }
+    .card h2 { color: #4338ca; font-size: 1.2rem; margin-bottom: 8px; }
+    .purpose { color: #4b5563; margin-bottom: 14px; }
+    .tag { display: inline-block; background: #ede9fe; color: #5b21b6; padding: 4px 10px; border-radius: 20px; font-size: .8rem; margin-bottom: 12px; }
+    .prompt {
+      background: #f8fafc; border-left: 4px solid #6366f1;
+      padding: 12px; border-radius: 7px; margin: 10px 0;
+    }
+    .prompt strong { display: block; margin-bottom: 4px; }
+    .weak { border-left-color: #ef4444; }
+    .strong { border-left-color: #16a34a; }
+    .copy {
+      margin-top: 9px; border: 0; background: #4338ca; color: white;
+      padding: 8px 12px; border-radius: 7px; cursor: pointer; font-weight: bold;
+    }
+    .copy:hover { background: #312e81; }
+    .tips {
+      background: #eef2ff; border-radius: 14px; padding: 22px; margin-top: 22px;
+    }
+    .tips h2 { color: #4338ca; margin-bottom: 10px; }
+    .tips ul { padding-left: 22px; }
+    .quiz {
+      background: white; border-radius: 14px; padding: 22px; margin-top: 22px;
+      box-shadow: 0 4px 14px #17255412;
+    }
+    .quiz h2 { color: #4338ca; margin-bottom: 10px; }
+    .quiz label { display: block; margin: 10px 0; cursor: pointer; }
+    .quiz button {
+      margin-top: 10px; padding: 10px 16px; border: 0; border-radius: 8px;
+      color: white; background: #4338ca; cursor: pointer; font-weight: bold;
+    }
+    #result { margin-top: 12px; font-weight: bold; }
+    footer { text-align: center; color: #6b7280; padding: 22px; }
+    @media (max-width: 600px) { header { padding: 36px 16px; } .card, .intro, .quiz, .tips { padding: 18px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🤖 Gen AI with Prompts</h1>
+    <p>Better Prompts, Better Answers</p>
+  </header>
+
+  <main class="container">
+    <section class="intro">
+      <h2>What is a Prompt?</h2>
+      <p>A prompt is an instruction or question that we give to an AI tool. A clear prompt helps the AI understand what we need and provide a more useful answer.</p>
+      <p><strong>Tool:</strong> Any AI chat app, such as ChatGPT.</p>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <span class="tag">Activity 1</span>
+        <h2>📚 My Exam Study Planner</h2>
+        <p class="purpose">Create a study timetable to prepare for college exams.</p>
+        <div class="prompt weak"><strong>Weak prompt</strong>Make a study timetable.</div>
+        <div class="prompt strong"><strong>Strong prompt</strong>Create a 7-day study timetable for my college exams. I am a first-year student with 5 subjects. I can study 3 hours per day. Include breaks, revision time and practice questions.</div>
+        <button class="copy" onclick="copyPrompt(this)">Copy strong prompt</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">Activity 2</span>
+        <h2>🗣️ Explain a Hard Topic in Simple Tamil</h2>
+        <p class="purpose">Understand difficult topics using simple Tamil and examples.</p>
+        <div class="prompt weak"><strong>Weak prompt</strong>Explain Artificial Intelligence.</div>
+        <div class="prompt strong"><strong>Strong prompt</strong>Explain Artificial Intelligence in simple Tamil with easy real-life examples. Assume I am a beginner. Use short sentences and give a simple summary.</div>
+        <button class="copy" onclick="copyPrompt(this)">Copy strong prompt</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">Activity 3</span>
+        <h2>⚖️ Weak Prompt vs Strong Prompt</h2>
+        <p class="purpose">See how adding details can improve an AI answer.</p>
+        <div class="prompt weak"><strong>Weak prompt</strong>Teach me English.</div>
+        <div class="prompt strong"><strong>Strong prompt</strong>Teach me 5 simple English sentences used in daily college life. Give the Tamil meaning and one example for each sentence.</div>
+        <button class="copy" onclick="copyPrompt(this)">Copy strong prompt</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">Activity 4</span>
+        <h2>🎤 My Interview Practice Partner</h2>
+        <p class="purpose">Practise interview questions and improve your answers.</p>
+        <div class="prompt weak"><strong>Weak prompt</strong>Ask interview questions.</div>
+        <div class="prompt strong"><strong>Strong prompt</strong>Act as an interviewer for a first-year college student. Ask me 5 basic interview questions one by one. Wait for my answer, correct my mistakes and give suggestions to improve.</div>
+        <button class="copy" onclick="copyPrompt(this)">Copy strong prompt</button>
+      </article>
+
+      <article class="card">
+        <span class="tag">Activity 5</span>
+        <h2>🍎 Healthy Hostel Food Planner</h2>
+        <p class="purpose">Plan affordable and balanced meals for hostel life.</p>
+        <div class="prompt weak"><strong>Weak prompt</strong>Give me food ideas.</div>
+        <div class="prompt strong"><strong>Strong prompt</strong>Create a 7-day healthy food plan for a college hostel student. My daily food budget is ₹100. Include breakfast, lunch, snacks and dinner. Use affordable Indian foods and simple ingredients.</div>
+        <button class="copy" onclick="copyPrompt(this)">Copy strong prompt</button>
+      </article>
+    </section>
+
+    <section class="tips">
+      <h2>⭐ Five Parts of a Good Prompt</h2>
+      <ul>
+        <li><strong>Role:</strong> Who should the AI act as?</li>
+        <li><strong>Task:</strong> What should the AI do?</li>
+        <li><strong>Context:</strong> What background information does it need?</li>
+        <li><strong>Format:</strong> How should the answer be presented?</li>
+        <li><strong>Constraints:</strong> What limits or conditions should it follow?</li>
+      </ul>
+      <p style="margin-top:12px"><strong>Remember:</strong> Better Prompt = Better Answer!</p>
+    </section>
+
+    <section class="quiz">
+      <h2>📝 Quick Practice</h2>
+      <p>Which is the stronger prompt?</p>
+      <label><input type="radio" name="answer" value="a"> A. Teach me English.</label>
+      <label><input type="radio" name="answer" value="b"> B. Teach me 5 simple English sentences used in daily college life with Tamil meanings and examples.</label>
+      <button onclick="checkAnswer()">Check Answer</button>
+      <p id="result" aria-live="polite"></p>
+    </section>
+  </main>
+
+  <footer>Gen AI with Prompts | Learn • Practise • Improve</footer>
+
+  <script>
+    function copyPrompt(button) {
+      const prompt = button.previousElementSibling.textContent.replace("Strong prompt", "").trim();
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(prompt).then(() => {
+          const oldText = button.textContent;
+          button.textContent = "Copied!";
+          setTimeout(() => button.textContent = oldText, 1500);
+        }).catch(() => fallbackCopy(prompt, button));
+      } else {
+        fallbackCopy(prompt, button);
+      }
+    }
+    function fallbackCopy(text, button) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+      const oldText = button.textContent;
+      button.textContent = "Copied!";
+      setTimeout(() => button.textContent = oldText, 1500);
+    }
+    function checkAnswer() {
+      const selected = document.querySelector('input[name="answer"]:checked');
+      const result = document.getElementById("result");
+      if (!selected) {
+        result.textContent = "Please select an answer.";
+        result.style.color = "#b45309";
+      } else if (selected.value === "b") {
+        result.textContent = "Correct! 🎉 A strong prompt gives clear details.";
+        result.style.color = "#15803d";
+      } else {
+        result.textContent = "Not quite. Try option B because it gives clear details.";
+        result.style.color = "#b91c1c";
+      }
+    }
+  </script>
+</body>
+</html>
